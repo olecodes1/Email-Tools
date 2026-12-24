@@ -248,10 +248,46 @@ input[type="number"] {
 }
 
 input[type="email"]:focus,
-input[type="number"]:focus {
+input[type="number"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus,
+select:focus {
   outline: 2px solid #6366f1;
   outline-offset: 1px;
   border-color: #6366f1;
+}
+
+input[type="password"],
+input[type="text"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid #c8cad4;
+  border-radius: 9px;
+  background: #fff;
+  color: inherit;
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+.fields label input,
+.fields label select,
+label select {
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+.banner.note {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4a8f;
+}
+
+.link-inline {
+  color: #4f46e5;
+  font-weight: 600;
 }
 
 button {

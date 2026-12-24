@@ -7,6 +7,7 @@ import HistoryPanel from "./components/HistoryPanel";
 import OptionTable, { type Filter } from "./components/OptionTable";
 import ResultList from "./components/ResultList";
 import SettingsPanel from "./components/SettingsPanel";
+import SpamPanel from "./components/SpamPanel";
 import Stepper, { type Step } from "./components/Stepper";
 import {
   type ActionRun,
@@ -29,10 +30,11 @@ import {
   scanRecord,
 } from "./lib/storage";
 
-type Tab = "cleanup" | "history" | "settings" | "help";
+type Tab = "cleanup" | "spam" | "history" | "settings" | "help";
 
 const tabs: { id: Tab; label: string }[] = [
   { id: "cleanup", label: "Clean up" },
+  { id: "spam", label: "Spam" },
   { id: "history", label: "History" },
   { id: "settings", label: "Settings" },
   { id: "help", label: "Help" },
@@ -305,6 +307,7 @@ export default function App() {
           </>
         )}
 
+        {tab === "spam" && <SpamPanel />}
         {tab === "history" && <HistoryPanel entries={history} onClear={clearAll} />}
         {tab === "settings" && <SettingsPanel settings={settings} onChange={changeSettings} />}
         {tab === "help" && <HelpPanel />}

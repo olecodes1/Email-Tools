@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/[...path].mjs": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/spam",
+      "schedule": "0 */12 * * *"
+    }
+  ]
+}

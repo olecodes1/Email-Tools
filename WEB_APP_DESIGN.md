@@ -296,6 +296,35 @@ Still needed for a hosted product:
    with per-item result rows and idempotency.
 5. Rate limits and per-run caps enforced on the server, not only in settings.
 
+### 11b. Spam cleanup (built)
+
+Added after the first build: on-demand and scheduled spam cleanup.
+
+- **Screen:** new Spam tab. Connect a mailbox with an app password, check the
+  count, then delete. The delete needs a second click that names the count.
+- **Timer:** a mailbox can delete spam on a set interval (1, 3, 6, 12, 24, 48
+  hours or 7 days). The next run time is shown.
+- **API:** `server/` with `server/router.mjs`; served by `api/[...path].mjs` on
+  Vercel, and by `npm run server` on port 8787 for local work. Vite forwards
+  `/api` to it in development.
+- **Database:** Neon Postgres, tables `mail_account` and `spam_run`, made on
+  start if missing (`server/lib/db.mjs`). The app password is encrypted with
+  AES-256-GCM under `AUTH_SECRET`. No message content is stored: only counts,
+  folder name, status and a short detail line.
+- **Mail work:** IMAP with an app password (`server/lib/mail.mjs`). The spam
+  folder comes from the server's `\Junk` flag, with a known name as fallback.
+  A real run sets `\Deleted` and expunges, so the messages are removed.
+- **Schedule:** the local API server checks every minute for a due mailbox.
+  On Vercel, `vercel.json` starts a cron job at `0 */12 * * *` that calls
+  `/api/cron/spam` with `CRON_SECRET`. The saved interval decides if the
+  mailbox is due.
+- **Demo mode:** `SPAM_FAKE=1` gives a sample spam count and contacts no mail
+  server, so the full flow can be tested without an app password.
+
+Still missing for the hosted version: user sign-in (today every visitor shares
+one set of mailboxes), rate limits, and an audit view for past runs beyond the
+last 10.
+
 ---
 
 ## 12. Relationship to `unsubscribe.py`
