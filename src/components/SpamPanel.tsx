@@ -425,7 +425,8 @@ export default function SpamPanel() {
 
             <p className="note-text">
               The timer runs while the API server is running. On Vercel, the cron job in
-              `vercel.json` calls the same clear every 12 hours.
+              `vercel.json` calls the same clear once a day. For 1, 3, 6 or 12 hours on Vercel,
+              an outside timer must call `/api/cron/spam` (see the README).
             </p>
           </section>
         </>

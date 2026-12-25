@@ -55,9 +55,18 @@ How the 12-hour timer works:
 
 - Local: `npm run server` checks every minute for a due mailbox. The timer
   only runs while that process is alive.
-- Vercel: `vercel.json` adds a cron job at `0 */12 * * *` that calls
-  `/api/cron/spam`. Vercel sends `CRON_SECRET` as a Bearer token. The
-  interval saved on the mailbox still decides if a run is due.
+- Vercel: `vercel.json` adds a cron job at `0 3 * * *` (one run a day, 03:00
+  UTC). Vercel Hobby accounts allow only one cron run per day, so shorter
+  expressions fail the build on that plan. Vercel sends `CRON_SECRET` as a
+  Bearer token. The interval saved on the mailbox still decides if a run is
+  due.
+- Shorter timers on Vercel Hobby: 24 hours and longer work with the daily
+  cron. For 1, 3, 6 or 12 hours, use a free outside timer (for example
+  cron-job.org) to call `https://<your-app>/api/cron/spam` once an hour or
+  every 12 hours, with the header `x-cron-secret: <CRON_SECRET>` or
+  `Authorization: Bearer <CRON_SECRET>`. The saved interval still decides
+  which mailboxes run. With the Vercel Pro plan you can change the
+  `vercel.json` schedule back to `0 */12 * * *`.
 
 Environment variables: see `.env.example`. `DATABASE_URL`, `AUTH_SECRET` and
 `CRON_SECRET` are needed. Set `SPAM_FAKE=1` to test with a sample spam count
@@ -110,7 +119,7 @@ server/
   lib/mail.mjs            IMAP spam count and delete
   lib/spam.mjs            mailboxes, runs, schedule
 api/[...path].mjs         Vercel function for /api/*
-vercel.json               function timeout + 12-hour cron 
+vercel.json               function timeout + daily cron 
 unsubscribe.py            original CLI scanner (reference)
 empty_spam.py             empty the Gmail spam folder
 ```

@@ -315,7 +315,7 @@ Added after the first build: on-demand and scheduled spam cleanup.
   folder comes from the server's `\Junk` flag, with a known name as fallback.
   A real run sets `\Deleted` and expunges, so the messages are removed.
 - **Schedule:** the local API server checks every minute for a due mailbox.
-  On Vercel, `vercel.json` starts a cron job at `0 */12 * * *` that calls
+  On Vercel, `vercel.json` starts a daily cron job at `0 3 * * *` that calls
   `/api/cron/spam` with `CRON_SECRET`. The saved interval decides if the
   mailbox is due.
 - **Demo mode:** `SPAM_FAKE=1` gives a sample spam count and contacts no mail
